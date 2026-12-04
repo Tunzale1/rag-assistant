@@ -4,8 +4,11 @@ Strategy:
 1. Split each Markdown file into sections at '## ' headings, so a policy
    (e.g. "Annual Leave") stays together instead of being cut arbitrarily.
 2. If a section's body is longer than CHUNK_SIZE characters, split it at
-   sentence/line boundaries into pieces <= CHUNK_SIZE, carrying roughly
-   CHUNK_OVERLAP characters of trailing sentences into the next piece.
+   paragraph boundaries (blank lines) so independent items such as FAQ
+   entries stay separate. Only a paragraph that is itself longer than
+   CHUNK_SIZE is split further at sentence boundaries into pieces
+   <= CHUNK_SIZE, carrying roughly CHUNK_OVERLAP characters of trailing
+   sentences into the next piece.
 3. Prefix every chunk with "<doc title> > <section>" so the embedding
    (and the citation) knows where the text came from.
 """
@@ -72,7 +75,15 @@ def chunk_document(path: Path, size=config.CHUNK_SIZE, overlap=config.CHUNK_OVER
     title, sections = _split_sections(path.read_text(encoding="utf-8"))
     chunks = []
     for s_idx, (heading, body) in enumerate(sections, start=1):
-        pieces = [body] if len(body) <= size else _split_long(body, size, overlap)
+        if len(body) <= size:
+            pieces = [body]
+        else:
+            pieces = []
+            for para in re.split(r"\n\s*\n", body):
+                para = para.strip()
+                if not para:
+                    continue
+                pieces.extend([para] if len(para) <= size else _split_long(para, size, overlap))
         for p_idx, piece in enumerate(pieces, start=1):
             suffix = f".{p_idx}" if len(pieces) > 1 else ""
             chunks.append(Chunk(
@@ -100,5 +111,5 @@ if __name__ == "__main__":
         print(f"[{c.chunk_id}] ({len(c.text)} chars)")
     print("\n--- example of a split section (overlap visible) ---")
     for c in chunks:
-        if c.chunk_id.startswith("01_employee_handbook.md#6"):
+        if c.chunk_id.startswith("04_company_history_faq.md#5"):
             print(f"\n[{c.chunk_id}]\n{c.text}")

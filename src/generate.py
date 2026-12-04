@@ -46,34 +46,43 @@ def _chat(system, user):
 def answer(question, use_retrieval=True, k=config.TOP_K, min_score=config.MIN_SCORE):
     """Answer a question. With use_retrieval=False the vector store is never touched.
 
-    Returns a dict: answer, mode, sources (chunk ids + scores), gated (True if we
-    refused without calling the LLM because no chunk was relevant enough).
+    Returns a dict:
+      answer     the text
+      mode       "rag" or "no_retrieval"
+      retrieved  chunks injected into the prompt (id, section, score)
+      sources    chunks to cite: same as retrieved, but empty if the model refused
+      refused    True if the answer is the "I don't know" refusal
+      gated      True if we refused WITHOUT calling the LLM (no chunk passed min_score)
     """
     if not use_retrieval:
-        return {"answer": _chat(UNGROUNDED_SYSTEM, question),
-                "mode": "no_retrieval", "sources": [], "gated": False}
+        return {"answer": _chat(UNGROUNDED_SYSTEM, question), "mode": "no_retrieval",
+                "retrieved": [], "sources": [], "refused": False, "gated": False}
 
     chunks = [c for c in retrieve(question, k) if c["score"] >= min_score]
     if not chunks:  # nothing relevant: refuse without asking the LLM
-        return {"answer": REFUSAL, "mode": "rag", "sources": [], "gated": True}
+        return {"answer": REFUSAL, "mode": "rag", "retrieved": [], "sources": [],
+                "refused": True, "gated": True}
 
     user_prompt = GROUNDED_USER.format(context=build_context(chunks), question=question)
-    return {"answer": _chat(GROUNDED_SYSTEM, user_prompt),
-            "mode": "rag",
-            "sources": [{"chunk_id": c["chunk_id"], "section": c["section"],
-                         "score": round(c["score"], 3)} for c in chunks],
-            "gated": False}
+    text = _chat(GROUNDED_SYSTEM, user_prompt)
+    retrieved = [{"chunk_id": c["chunk_id"], "section": c["section"],
+                  "score": round(c["score"], 3)} for c in chunks]
+    refused = REFUSAL.rstrip(".").lower() in text.lower()
+    return {"answer": text, "mode": "rag", "retrieved": retrieved,
+            "sources": [] if refused else retrieved, "refused": refused, "gated": False}
 
 
 def format_result(result):
     lines = [f"[{result['mode']}] {result['answer']}"]
     if result["mode"] == "rag":
         if result["sources"]:
-            lines.append("Sources:")
+            lines.append("Sources (retrieved context):")
             lines += [f"  - {s['chunk_id']} ({s['section']}, score {s['score']})"
                       for s in result["sources"]]
-        else:
+        elif result["gated"]:
             lines.append("Sources: none (no chunk passed the relevance threshold)")
+        else:
+            lines.append("Sources: none (retrieved chunks did not contain the answer)")
     return "\n".join(lines)
 
 

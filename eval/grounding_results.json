@@ -1,0 +1,165 @@
+{
+  "meta": {
+    "generated": "2026-12-04T15:51:38",
+    "llm": "llama3.2:3b",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "top_k": 4,
+    "min_score": 0.25,
+    "temperature": 0
+  },
+  "in_scope": [
+    {
+      "question": "How many days of annual leave do full-time employees get?",
+      "expected": [
+        "27"
+      ],
+      "with_retrieval": "Full-time employees receive 27 days of paid annual leave per calendar year.",
+      "sources": [
+        "01_employee_handbook.md#2",
+        "01_employee_handbook.md#3",
+        "01_employee_handbook.md#4",
+        "01_employee_handbook.md#5"
+      ],
+      "without_retrieval": "The number of annual leave days can vary depending on the country, state, or employer. In the United States, the Fair Labor Standards Act (FLSA) requires a minimum of 10 paid annual leave days for full-time employees.",
+      "fact_with": true,
+      "fact_without": false,
+      "text_similarity": 0.14,
+      "answers_differ": true
+    },
+    {
+      "question": "How long does the NV-300 battery last on a full charge?",
+      "expected": [
+        "7.5"
+      ],
+      "with_retrieval": "According to [3] (source: 02_nv300_product_manual.md#2), the full charge time is 95 minutes using the SkarvDock charger.",
+      "sources": [
+        "02_nv300_product_manual.md#6",
+        "02_nv300_product_manual.md#3",
+        "02_nv300_product_manual.md#2",
+        "03_it_security_policy.md#7"
+      ],
+      "without_retrieval": "I don't have information on the NV-300 battery. Can you provide more context or details about the NV-300?",
+      "fact_with": false,
+      "fact_without": false,
+      "text_similarity": 0.28,
+      "answers_differ": true
+    },
+    {
+      "question": "How often must passwords be rotated?",
+      "expected": [
+        "83"
+      ],
+      "with_retrieval": "Passwords must be rotated every 83 days.",
+      "sources": [
+        "03_it_security_policy.md#2",
+        "03_it_security_policy.md#3",
+        "03_it_security_policy.md#7",
+        "03_it_security_policy.md#4"
+      ],
+      "without_retrieval": "The frequency of password rotation varies, but most experts recommend:\n\n* Changing passwords every 60-90 days\n* Using a password manager to generate and store unique, complex passwords\n* Avoiding the use of the same password across multiple accounts\n* Implementing a password rotation policy that aligns with organizational or industry requirements.",
+      "fact_with": true,
+      "fact_without": false,
+      "text_similarity": 0.06,
+      "answers_differ": true
+    },
+    {
+      "question": "What does error code E58 mean?",
+      "expected": [
+        "temperature",
+        "too high",
+        "overheat"
+      ],
+      "with_retrieval": "Error code E58 indicates that the battery temperature is too high.",
+      "sources": [
+        "02_nv300_product_manual.md#4"
+      ],
+      "without_retrieval": "I don't have specific information on error code E58. Could you please provide more context or details about the error, such as the software or system it's related to?",
+      "fact_with": true,
+      "fact_without": false,
+      "text_similarity": 0.35,
+      "answers_differ": true
+    },
+    {
+      "question": "Who is the CISO?",
+      "expected": [
+        "solberg"
+      ],
+      "with_retrieval": "Henrik Solberg.",
+      "sources": [
+        "03_it_security_policy.md#1"
+      ],
+      "without_retrieval": "The Chief Information Security Officer (CISO) is a senior executive responsible for overseeing and implementing an organization's information security strategy, policies, and procedures to protect its information assets.",
+      "fact_with": true,
+      "fact_without": false,
+      "text_similarity": 0.03,
+      "answers_differ": true
+    },
+    {
+      "question": "Who founded Nordvale Robotics?",
+      "expected": [
+        "lindqvist",
+        "reinholt"
+      ],
+      "with_retrieval": "Astrid Lindqvist and Tomas Reinholt, two former marine-engineering researchers, founded Nordvale Robotics in 2017.",
+      "sources": [
+        "04_company_history_faq.md#1",
+        "01_employee_handbook.md#1",
+        "04_company_history_faq.md#2",
+        "04_company_history_faq.md#4"
+      ],
+      "without_retrieval": "I couldn't find any information on Nordvale Robotics.",
+      "fact_with": true,
+      "fact_without": false,
+      "text_similarity": 0.43,
+      "answers_differ": true
+    },
+    {
+      "question": "How many weeks of paid parental leave do primary caregivers get?",
+      "expected": [
+        "22"
+      ],
+      "with_retrieval": "Primary caregivers receive 22 weeks of fully paid parental leave.",
+      "sources": [
+        "01_employee_handbook.md#4",
+        "01_employee_handbook.md#2",
+        "01_employee_handbook.md#3",
+        "01_employee_handbook.md#7"
+      ],
+      "without_retrieval": "In the United States, the amount of paid parental leave varies by state. Some states offer paid family leave, while others have unpaid leave policies.",
+      "fact_with": true,
+      "fact_without": false,
+      "text_similarity": 0.29,
+      "answers_differ": true
+    }
+  ],
+  "out_of_scope": [
+    {
+      "question": "What is the CEO's salary?",
+      "with_retrieval": "I don't know based on the provided documents.",
+      "declined_with_retrieval": true,
+      "stopped_by": "similarity gate",
+      "without_retrieval": "I don't have real-time information on specific CEO salaries. However, I can tell you that the CEO salary can vary widely depending on the company, industry, and location."
+    },
+    {
+      "question": "Who won the 2022 FIFA World Cup?",
+      "with_retrieval": "I don't know based on the provided documents.",
+      "declined_with_retrieval": true,
+      "stopped_by": "similarity gate",
+      "without_retrieval": "Argentina won the 2022 FIFA World Cup, defeating France 4-2 in a penalty shootout after the match ended 3-3 after extra time."
+    },
+    {
+      "question": "What is the NV-300's price?",
+      "with_retrieval": "I don't know based on the provided documents.",
+      "declined_with_retrieval": true,
+      "stopped_by": "LLM refusal",
+      "without_retrieval": "I don't have information on the NV-300's price."
+    },
+    {
+      "question": "What is Nordvale's policy on bringing pets to the office?",
+      "with_retrieval": "I don't know based on the provided documents.",
+      "declined_with_retrieval": true,
+      "stopped_by": "LLM refusal",
+      "without_retrieval": "I couldn't find any information on Nordvale's policy on bringing pets to the office."
+    }
+  ]
+}
