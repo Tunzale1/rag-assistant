@@ -1,0 +1,170 @@
+[
+  {
+    "chunk_id": "01_employee_handbook.md#1",
+    "source": "01_employee_handbook.md",
+    "section": "1. Welcome",
+    "text": "Nordvale Robotics Employee Handbook > 1. Welcome\nNordvale Robotics was founded in Tromsø, Norway. This handbook applies to all full-time employees. Policies are reviewed every January by the People Operations team, led by Ingrid Halvorsen."
+  },
+  {
+    "chunk_id": "01_employee_handbook.md#2",
+    "source": "01_employee_handbook.md",
+    "section": "2. Annual Leave",
+    "text": "Nordvale Robotics Employee Handbook > 2. Annual Leave\nFull-time employees receive 27 days of paid annual leave per calendar year. Leave accrues monthly at 2.25 days per month. Up to 6 unused days may be carried over into the next year; any days beyond 6 expire on 31 March. Leave requests of more than 10 consecutive days must be submitted at least 5 weeks in advance through the Fjord HR portal."
+  },
+  {
+    "chunk_id": "01_employee_handbook.md#3",
+    "source": "01_employee_handbook.md",
+    "section": "3. Sick Leave",
+    "text": "Nordvale Robotics Employee Handbook > 3. Sick Leave\nEmployees may take up to 12 paid sick days per year without a doctor's note. From the 4th consecutive sick day onward, a medical certificate is required. Sick leave does not carry over."
+  },
+  {
+    "chunk_id": "01_employee_handbook.md#4",
+    "source": "01_employee_handbook.md",
+    "section": "4. Parental Leave",
+    "text": "Nordvale Robotics Employee Handbook > 4. Parental Leave\nPrimary caregivers receive 22 weeks of fully paid parental leave. Secondary caregivers receive 8 weeks of fully paid leave. Leave may be taken in up to two blocks within the first 18 months after birth or adoption."
+  },
+  {
+    "chunk_id": "01_employee_handbook.md#5",
+    "source": "01_employee_handbook.md",
+    "section": "5. Remote Work",
+    "text": "Nordvale Robotics Employee Handbook > 5. Remote Work\nEmployees may work remotely up to 3 days per week. The mandatory in-office days are Tuesday and Thursday. Employees who wish to work fully remotely for more than 4 weeks (for example, from another country) need written approval from their department head and may not exceed 30 days abroad per year for tax reasons."
+  },
+  {
+    "chunk_id": "01_employee_handbook.md#6",
+    "source": "01_employee_handbook.md",
+    "section": "6. Expenses",
+    "text": "Nordvale Robotics Employee Handbook > 6. Expenses\nBusiness travel must be booked through the company portal. Daily meal allowance during travel is 480 NOK. Hotel stays are capped at 1,900 NOK per night in Norway and 220 EUR per night abroad. Expense reports must be submitted within 21 days of the trip, otherwise they will not be reimbursed. Any single purchase above 5,000 NOK requires pre-approval from the finance lead, Magnus Dahl."
+  },
+  {
+    "chunk_id": "01_employee_handbook.md#7",
+    "source": "01_employee_handbook.md",
+    "section": "7. Learning Budget",
+    "text": "Nordvale Robotics Employee Handbook > 7. Learning Budget\nEach employee has an annual learning budget of 18,000 NOK, usable for courses, books and conferences. The budget does not roll over. Employees who leave within 12 months of a course costing more than 10,000 NOK must repay it in full."
+  },
+  {
+    "chunk_id": "01_employee_handbook.md#8",
+    "source": "01_employee_handbook.md",
+    "section": "8. Working Hours",
+    "text": "Nordvale Robotics Employee Handbook > 8. Working Hours\nCore hours are 10:00 to 15:00 local time. A standard work week is 37.5 hours. Overtime must be approved in advance and is compensated with time off at a rate of 1.5 hours per hour worked, not with extra pay."
+  },
+  {
+    "chunk_id": "02_nv300_product_manual.md#1",
+    "source": "02_nv300_product_manual.md",
+    "section": "1. Overview",
+    "text": "NV-300 \"Skarv\" Warehouse Robot: Product Manual > 1. Overview\nThe NV-300 Skarv is an autonomous warehouse robot designed to move shelving units weighing up to 340 kg. It was released in March 2023 and is the best-selling product from Nordvale Robotics. It navigates using a 360-degree LiDAR sensor and a floor-marker grid."
+  },
+  {
+    "chunk_id": "02_nv300_product_manual.md#2",
+    "source": "02_nv300_product_manual.md",
+    "section": "2. Technical Specifications",
+    "text": "NV-300 \"Skarv\" Warehouse Robot: Product Manual > 2. Technical Specifications\n- Maximum payload: 340 kg\n- Top speed: 1.8 m/s when empty, 1.1 m/s when loaded\n- Battery: 48V lithium iron phosphate (LiFePO4), 2.4 kWh\n- Battery runtime: 7.5 hours of continuous operation\n- Full charge time: 95 minutes using the SkarvDock charger\n- Operating temperature: -5 °C to 40 °C\n- Weight: 112 kg\n- Ingress protection rating: IP54"
+  },
+  {
+    "chunk_id": "02_nv300_product_manual.md#3",
+    "source": "02_nv300_product_manual.md",
+    "section": "3. Charging",
+    "text": "NV-300 \"Skarv\" Warehouse Robot: Product Manual > 3. Charging\nThe robot returns automatically to the nearest SkarvDock when the battery drops below 15%. Fast charging to 80% takes 55 minutes. Do not charge the robot in temperatures below 0 °C, as this damages the cells. A solid blue light on the dock means charging is complete; a pulsing amber light means charging is in progress."
+  },
+  {
+    "chunk_id": "02_nv300_product_manual.md#4",
+    "source": "02_nv300_product_manual.md",
+    "section": "4. Error Codes",
+    "text": "NV-300 \"Skarv\" Warehouse Robot: Product Manual > 4. Error Codes\n- E12: LiDAR sensor obstructed. Clean the sensor dome with a dry microfibre cloth.\n- E27: Floor-marker grid not detected. Check that markers are not worn or covered.\n- E41: Overload detected. Remove weight until the load is below 340 kg.\n- E58: Battery temperature too high. Move the robot to a cooler area and wait 20 minutes.\n- E90: Critical drive motor fault. Contact Nordvale support; do not attempt to repair."
+  },
+  {
+    "chunk_id": "02_nv300_product_manual.md#5",
+    "source": "02_nv300_product_manual.md",
+    "section": "5. Maintenance",
+    "text": "NV-300 \"Skarv\" Warehouse Robot: Product Manual > 5. Maintenance\nWheels should be inspected every 500 operating hours and replaced after 4,000 hours. The LiDAR dome should be cleaned weekly. A full service by a certified technician is required every 12 months to keep the warranty valid."
+  },
+  {
+    "chunk_id": "02_nv300_product_manual.md#6",
+    "source": "02_nv300_product_manual.md",
+    "section": "6. Warranty",
+    "text": "NV-300 \"Skarv\" Warehouse Robot: Product Manual > 6. Warranty\nThe NV-300 comes with a 30-month warranty covering manufacturing defects. The battery is covered separately for 5 years or 2,000 charge cycles, whichever comes first. Damage caused by operation outside the specified temperature range is not covered."
+  },
+  {
+    "chunk_id": "02_nv300_product_manual.md#7",
+    "source": "02_nv300_product_manual.md",
+    "section": "7. Safety",
+    "text": "NV-300 \"Skarv\" Warehouse Robot: Product Manual > 7. Safety\nThe robot stops within 0.4 seconds when its safety bumper is triggered. Humans must keep at least 1 metre distance when the robot is moving a loaded shelf. The emergency stop button is a red mushroom button located at the rear of the chassis."
+  },
+  {
+    "chunk_id": "03_it_security_policy.md#1",
+    "source": "03_it_security_policy.md",
+    "section": "1. Scope",
+    "text": "Nordvale Robotics IT Security Policy > 1. Scope\nThis policy applies to all employees, contractors and interns who access Nordvale systems. The Chief Information Security Officer (CISO) is Henrik Solberg."
+  },
+  {
+    "chunk_id": "03_it_security_policy.md#2",
+    "source": "03_it_security_policy.md",
+    "section": "2. Passwords",
+    "text": "Nordvale Robotics IT Security Policy > 2. Passwords\nPasswords must be at least 14 characters long. Passwords must be rotated every 83 days. The last 8 passwords cannot be reused. Employees must use the company password manager, VaultNord; storing passwords in browsers or spreadsheets is prohibited."
+  },
+  {
+    "chunk_id": "03_it_security_policy.md#3",
+    "source": "03_it_security_policy.md",
+    "section": "3. Multi-Factor Authentication",
+    "text": "Nordvale Robotics IT Security Policy > 3. Multi-Factor Authentication\nMFA is mandatory for all systems. Hardware security keys (YubiKey 5) are issued on the first day of employment. SMS-based codes are not permitted. If a key is lost, the employee must report it to the security desk within 2 hours."
+  },
+  {
+    "chunk_id": "03_it_security_policy.md#4",
+    "source": "03_it_security_policy.md",
+    "section": "4. Devices",
+    "text": "Nordvale Robotics IT Security Policy > 4. Devices\nCompany laptops are encrypted with full-disk encryption and automatically lock after 4 minutes of inactivity. Personal devices may only access the guest network, not internal systems. Installing software that is not on the approved list requires a ticket to the IT desk; typical approval takes 3 business days."
+  },
+  {
+    "chunk_id": "03_it_security_policy.md#5",
+    "source": "03_it_security_policy.md",
+    "section": "5. Incident Reporting",
+    "text": "Nordvale Robotics IT Security Policy > 5. Incident Reporting\nSuspected phishing emails must be forwarded to phish@nordvale.example and then deleted. Any confirmed security incident must be reported to the CISO within 1 hour. Nordvale runs mandatory phishing simulations every quarter; employees who fail 3 simulations in a row must repeat the security training."
+  },
+  {
+    "chunk_id": "03_it_security_policy.md#6",
+    "source": "03_it_security_policy.md",
+    "section": "6. Data Classification",
+    "text": "Nordvale Robotics IT Security Policy > 6. Data Classification\nData is classified into four levels: Open, Internal, Confidential and Restricted. Robot firmware source code and customer warehouse layouts are classified as Restricted. Restricted data may never be sent by email and may only be stored on the encrypted NordVault server."
+  },
+  {
+    "chunk_id": "03_it_security_policy.md#7",
+    "source": "03_it_security_policy.md",
+    "section": "7. Backups and Retention",
+    "text": "Nordvale Robotics IT Security Policy > 7. Backups and Retention\nBackups run nightly at 02:00 and are retained for 35 days. Customer data must be deleted within 90 days after a contract ends. Employee email is archived for 7 years."
+  },
+  {
+    "chunk_id": "04_company_history_faq.md#1",
+    "source": "04_company_history_faq.md",
+    "section": "1. Company History",
+    "text": "Nordvale Robotics: History and FAQ > 1. Company History\nNordvale Robotics was founded in 2017 by Astrid Lindqvist and Tomas Reinholt, two former marine-engineering researchers. The first prototype, a hull-cleaning robot called \"Havet\", was tested on fishing boats in Tromsø harbour. In 2019 the company pivoted to warehouse automation after signing a contract with the grocery chain Kolonial Nord. The NV-300 Skarv launched in March 2023."
+  },
+  {
+    "chunk_id": "04_company_history_faq.md#2",
+    "source": "04_company_history_faq.md",
+    "section": "2. Offices",
+    "text": "Nordvale Robotics: History and FAQ > 2. Offices\nThe headquarters is in Tromsø, Norway, with approximately 140 employees. A second office opened in Gdańsk, Poland in 2022 with 45 employees, housing the software and customer-support teams. The manufacturing facility is in Narvik, Norway, and produces roughly 60 robots per month."
+  },
+  {
+    "chunk_id": "04_company_history_faq.md#3",
+    "source": "04_company_history_faq.md",
+    "section": "3. Funding",
+    "text": "Nordvale Robotics: History and FAQ > 3. Funding\nNordvale raised a 4.2 million EUR seed round in 2018 and a 31 million EUR Series B in September 2022, led by the investment firm Polar Capital. The company reached profitability in the second quarter of 2024."
+  },
+  {
+    "chunk_id": "04_company_history_faq.md#4",
+    "source": "04_company_history_faq.md",
+    "section": "4. Customers",
+    "text": "Nordvale Robotics: History and FAQ > 4. Customers\nThe largest customer is Kolonial Nord, operating 210 NV-300 robots across 9 distribution centres. Other customers include a Finnish pharmacy distributor and a Danish e-commerce logistics firm. Nordvale robots are deployed in 6 countries."
+  },
+  {
+    "chunk_id": "04_company_history_faq.md#5.1",
+    "source": "04_company_history_faq.md",
+    "section": "5. FAQ",
+    "text": "Nordvale Robotics: History and FAQ > 5. FAQ\n**Who do I contact for customer support?** The support team in Gdańsk is available Monday to Friday, 07:00 to 19:00 CET, at support@nordvale.example. **Does Nordvale make outdoor robots?** No. All current products are designed for indoor use only. The NV-300 is not rated for rain or outdoor surfaces. **What is the company mascot?** A cormorant, known as \"skarv\" in Norwegian, which is where the NV-300 got its name. **Is Nordvale hiring?** Open positions are posted on the careers page."
+  },
+  {
+    "chunk_id": "04_company_history_faq.md#5.2",
+    "source": "04_company_history_faq.md",
+    "section": "5. FAQ",
+    "text": "Nordvale Robotics: History and FAQ > 5. FAQ\n**Is Nordvale hiring?** Open positions are posted on the careers page. The standard hiring process has 4 stages: a recruiter call, a technical interview, a team interview and a final meeting with a founder."
+  }
+]
