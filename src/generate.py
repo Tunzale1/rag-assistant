@@ -1,3 +1,4 @@
+"""Grounded (RAG) vs. ungrounded (parametric-only) answer generation with Ollama."""
 import argparse
 
 import ollama
@@ -42,7 +43,7 @@ def _chat(system, user):
     return resp["message"]["content"].strip()
 
 
-def answer(question, use_retrieval=True, k=config.TOP_K, min_score=config.MIN_SCORE):
+def answer(question, use_retrieval=True, k=config.TOP_K, min_score=config.MIN_SCORE, rerank=None):
     """Answer a question. With use_retrieval=False the vector store is never touched.
 
     Returns a dict:
@@ -57,7 +58,8 @@ def answer(question, use_retrieval=True, k=config.TOP_K, min_score=config.MIN_SC
         return {"answer": _chat(UNGROUNDED_SYSTEM, question), "mode": "no_retrieval",
                 "retrieved": [], "sources": [], "refused": False, "gated": False}
 
-    chunks = [c for c in retrieve(question, k) if c["score"] >= min_score]
+    extra = {} if rerank is None else {"rerank": rerank}
+    chunks = [c for c in retrieve(question, k, **extra) if c["score"] >= min_score]
     if not chunks:  # nothing relevant: refuse without asking the LLM
         return {"answer": REFUSAL, "mode": "rag", "retrieved": [], "sources": [],
                 "refused": True, "gated": True}
