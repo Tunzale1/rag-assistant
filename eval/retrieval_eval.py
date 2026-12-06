@@ -1,13 +1,3 @@
-"""Retrieval evaluation, independent of the LLM.
-
-Run from the project root:   python -m eval.retrieval_eval
-
-For each labeled question we rank ALL chunks and record where the expected chunk
-lands. Reports hit-rate@k (was the right chunk in the top-k?) and MRR, plus a
-check of the similarity threshold (MIN_SCORE) against in-scope and out-of-scope queries.
-
-Writes eval/retrieval_results.md and eval/retrieval_results.json
-"""
 import json
 
 from src import config

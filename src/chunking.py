@@ -1,17 +1,3 @@
-"""Structure-aware chunking.
-
-Strategy:
-1. Split each Markdown file into sections at '## ' headings, so a policy
-   (e.g. "Annual Leave") stays together instead of being cut arbitrarily.
-2. If a section's body is longer than CHUNK_SIZE characters, split it at
-   paragraph boundaries (blank lines) so independent items such as FAQ
-   entries stay separate. Only a paragraph that is itself longer than
-   CHUNK_SIZE is split further at sentence boundaries into pieces
-   <= CHUNK_SIZE, carrying roughly CHUNK_OVERLAP characters of trailing
-   sentences into the next piece.
-3. Prefix every chunk with "<doc title> > <section>" so the embedding
-   (and the citation) knows where the text came from.
-"""
 import re
 from dataclasses import dataclass, asdict
 from pathlib import Path

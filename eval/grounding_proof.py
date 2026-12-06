@@ -1,11 +1,3 @@
-"""Grounding proof: same questions answered WITH retrieval and WITHOUT (LLM alone).
-
-Run from the project root:   python -m eval.grounding_proof
-
-Writes:
-  eval/grounding_results.md    side-by-side table for the README
-  eval/grounding_results.json  raw, untruncated outputs (evidence the answers are real)
-"""
 import difflib
 import json
 from datetime import datetime

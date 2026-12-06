@@ -1,17 +1,3 @@
-"""Anti-cheat: prove retrieval actually gates the answer.
-
-Run from the project root:   python -m eval.anticheat
-
-Test A  Call counting: the vector store is queried exactly once per question with
-        retrieval ON and never with it OFF, and the answers measurably differ.
-Test B  Counterfactual context: we edit a fact inside the retrieved chunk
-        (e.g. 27 -> 41 days). If the answer follows the edited text, it is built from
-        the retrieved context, not from the model's memory. (The model cannot know
-        either number: the documents are fictional.)
-Test C  Empty store: retrieval returns nothing -> the assistant must decline.
-
-Writes eval/anticheat_results.md and eval/anticheat_results.json
-"""
 import difflib
 import json
 

@@ -1,12 +1,3 @@
-"""Embed chunks and persist a FAISS index to disk.
-
-- build_index():  chunk -> embed -> write index/faiss.index, chunks.json, meta.json
-- load_index():   read them back (no re-embedding)
-- ensure_index(): load if a valid index exists, otherwise build it once
-
-meta.json records the embedding model and chunking settings; if they differ
-from config.py the index is considered stale and is rebuilt automatically.
-"""
 import json
 import sys
 

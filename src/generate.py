@@ -1,4 +1,3 @@
-"""Grounded (RAG) vs. ungrounded (parametric-only) answer generation with Ollama."""
 import argparse
 
 import ollama
