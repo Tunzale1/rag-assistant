@@ -1,37 +1,25 @@
+import hashlib
 import re
 from dataclasses import dataclass, asdict
 from pathlib import Path
 
 from . import config
+from .loaders import SUPPORTED, load_file, load_url
+
+# Bump when the chunking algorithm changes: it is part of the index fingerprint,
+# so a stale index is rebuilt automatically.
+CHUNKER_VERSION = "3-paragraph-aware-multiformat"
 
 
 @dataclass
 class Chunk:
-    chunk_id: str     # e.g. "01_employee_handbook.md#2.2"
-    source: str       # file name
-    section: str      # section heading
+    chunk_id: str     # e.g. "01_employee_handbook.md#2" or "05_quickstart.pdf#1"
+    source: str       # file name or URL
+    section: str      # section heading / page label
     text: str         # header + body: this is what gets embedded and shown to the LLM
 
     def to_dict(self):
         return asdict(self)
-
-
-def _split_sections(markdown: str):
-    """Return (doc_title, [(section_heading, body), ...])."""
-    title = "Untitled"
-    sections, current_head, current_lines = [], None, []
-    for line in markdown.splitlines():
-        if line.startswith("# ") and not line.startswith("## "):
-            title = line[2:].strip()
-        elif line.startswith("## "):
-            if current_head is not None:
-                sections.append((current_head, "\n".join(current_lines).strip()))
-            current_head, current_lines = line[3:].strip(), []
-        else:
-            current_lines.append(line)
-    if current_head is not None:
-        sections.append((current_head, "\n".join(current_lines).strip()))
-    return title, [(h, b) for h, b in sections if b]
 
 
 def _split_long(body: str, size: int, overlap: int):
@@ -42,7 +30,6 @@ def _split_long(body: str, size: int, overlap: int):
         candidate = " ".join(current + [unit])
         if current and len(candidate) > size:
             pieces.append(" ".join(current))
-            # carry trailing units totalling <= overlap chars into the next piece
             carry, total = [], 0
             for u in reversed(current):
                 if total + len(u) > overlap:
@@ -57,8 +44,7 @@ def _split_long(body: str, size: int, overlap: int):
     return pieces
 
 
-def chunk_document(path: Path, size=config.CHUNK_SIZE, overlap=config.CHUNK_OVERLAP):
-    title, sections = _split_sections(path.read_text(encoding="utf-8"))
+def chunk_sections(source, title, sections, size=config.CHUNK_SIZE, overlap=config.CHUNK_OVERLAP):
     chunks = []
     for s_idx, (heading, body) in enumerate(sections, start=1):
         if len(body) <= size:
@@ -73,18 +59,55 @@ def chunk_document(path: Path, size=config.CHUNK_SIZE, overlap=config.CHUNK_OVER
         for p_idx, piece in enumerate(pieces, start=1):
             suffix = f".{p_idx}" if len(pieces) > 1 else ""
             chunks.append(Chunk(
-                chunk_id=f"{path.name}#{s_idx}{suffix}",
-                source=path.name,
+                chunk_id=f"{source}#{s_idx}{suffix}",
+                source=source,
                 section=heading,
                 text=f"{title} > {heading}\n{piece}",
             ))
     return chunks
 
 
+def chunk_document(path, size=config.CHUNK_SIZE, overlap=config.CHUNK_OVERLAP):
+    path = Path(path)
+    title, sections = load_file(path)
+    return chunk_sections(path.name, title, sections, size, overlap)
+
+
+def chunk_url(url, size=config.CHUNK_SIZE, overlap=config.CHUNK_OVERLAP):
+    title, sections = load_url(url)
+    return chunk_sections(url, title, sections, size, overlap)
+
+
+def corpus_files(docs_dir=config.DOCS_DIR):
+    return sorted(p for p in Path(docs_dir).iterdir()
+                  if p.is_file() and p.suffix.lower() in SUPPORTED)
+
+
+def corpus_fingerprint():
+    """Hash of chunker version + every document's bytes + configured URLs.
+
+    Stored with the index; any change to the documents or the algorithm
+    invalidates it. (Live web pages are fingerprinted by URL only, so use
+    --rebuild after a page changes.)
+    """
+    h = hashlib.sha256(CHUNKER_VERSION.encode())
+    for p in corpus_files():
+        h.update(p.name.encode())
+        h.update(p.read_bytes())
+    for url in config.WEB_URLS:
+        h.update(url.encode())
+    return h.hexdigest()[:16]
+
+
 def chunk_corpus(docs_dir=config.DOCS_DIR, size=config.CHUNK_SIZE, overlap=config.CHUNK_OVERLAP):
+    files = corpus_files(docs_dir)
+    if not files and not config.WEB_URLS:
+        raise FileNotFoundError(f"No supported documents found in {docs_dir}. Check the project layout.")
     chunks = []
-    for path in sorted(Path(docs_dir).glob("*.md")):
+    for path in files:
         chunks.extend(chunk_document(path, size, overlap))
+    for url in config.WEB_URLS:
+        chunks.extend(chunk_url(url, size, overlap))
     return chunks
 
 
@@ -94,8 +117,4 @@ if __name__ == "__main__":
     print(f"{len(chunks)} chunks | min {min(lengths)} | max {max(lengths)} | "
           f"mean {sum(lengths)/len(lengths):.0f} chars\n")
     for c in chunks:
-        print(f"[{c.chunk_id}] ({len(c.text)} chars)")
-    print("\n--- example of a split section (overlap visible) ---")
-    for c in chunks:
-        if c.chunk_id.startswith("04_company_history_faq.md#5"):
-            print(f"\n[{c.chunk_id}]\n{c.text}")
+        print(f"[{c.chunk_id}] ({len(c.text)} chars) {c.section}")

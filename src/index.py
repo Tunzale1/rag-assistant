@@ -6,7 +6,7 @@ import numpy as np
 from sentence_transformers import SentenceTransformer
 
 from . import config
-from .chunking import chunk_corpus
+from .chunking import chunk_corpus, corpus_fingerprint
 
 INDEX_FILE = config.INDEX_DIR / "faiss.index"
 CHUNKS_FILE = config.INDEX_DIR / "chunks.json"
@@ -36,6 +36,7 @@ def _current_meta():
         "embed_model": config.EMBED_MODEL,
         "chunk_size": config.CHUNK_SIZE,
         "chunk_overlap": config.CHUNK_OVERLAP,
+        "corpus": corpus_fingerprint(),   # documents + chunker version
     }
 
 
@@ -47,6 +48,7 @@ def build_index():
     index.add(vectors)
 
     config.INDEX_DIR.mkdir(parents=True, exist_ok=True)
+    # serialize in memory + write with Python: FAISS's C++ writer can't open non-ASCII paths on Windows
     INDEX_FILE.write_bytes(faiss.serialize_index(index).tobytes())
     CHUNKS_FILE.write_text(
         json.dumps([c.to_dict() for c in chunks], ensure_ascii=False, indent=2),

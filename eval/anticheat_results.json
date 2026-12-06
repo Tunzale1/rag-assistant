@@ -17,7 +17,7 @@
       "question": "How long does the NV-300 battery last on a full charge?",
       "store_calls_on": 1,
       "store_calls_off": 0,
-      "fact_on": false,
+      "fact_on": true,
       "fact_off": false,
       "differ": true
     },
@@ -55,6 +55,22 @@
     },
     {
       "question": "How many weeks of paid parental leave do primary caregivers get?",
+      "store_calls_on": 1,
+      "store_calls_off": 0,
+      "fact_on": true,
+      "fact_off": false,
+      "differ": true
+    },
+    {
+      "question": "How long does the initial grid calibration of the NV-300 take?",
+      "store_calls_on": 1,
+      "store_calls_off": 0,
+      "fact_on": true,
+      "fact_off": false,
+      "differ": true
+    },
+    {
+      "question": "How much is the relocation package for new hires?",
       "store_calls_on": 1,
       "store_calls_off": 0,
       "fact_on": true,

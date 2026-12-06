@@ -86,7 +86,7 @@ def main():
 
     P = lambda ok: "PASS" if ok else "FAIL"
     md = ["# Anti-cheat: retrieval must gate the answer\n",
-          f"LLM `{config.LLM_MODEL}`, k={config.TOP_K}, min_score={config.MIN_SCORE}.\n",
+          f"LLM `{config.LLM_MODEL}`, k={config.TOP_K}, min_score={config.MIN_SCORE}, rerank={config.USE_RERANK}.\n",
           f"## Test A: call counting and answer change: {P(a_pass)}\n",
           "| Question | Store calls ON | Store calls OFF | Fact ON | Fact OFF | Answer differs |",
           "|---|---|---|---|---|---|"]

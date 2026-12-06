@@ -1,5 +1,6 @@
 {
   "embed_model": "sentence-transformers/all-MiniLM-L6-v2",
   "chunk_size": 500,
-  "chunk_overlap": 100
+  "chunk_overlap": 100,
+  "corpus": "9d432ede55ede1af"
 }

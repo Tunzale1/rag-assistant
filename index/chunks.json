@@ -178,5 +178,41 @@
     "source": "04_company_history_faq.md",
     "section": "5. FAQ",
     "text": "Nordvale Robotics: History and FAQ > 5. FAQ\n**Is Nordvale hiring?** Open positions are posted on the careers page. The standard hiring process has 4 stages: a recruiter call, a technical interview, a team interview and a final meeting with a founder."
+  },
+  {
+    "chunk_id": "05_nv300_quickstart.pdf#1",
+    "source": "05_nv300_quickstart.pdf",
+    "section": "Page 1",
+    "text": "NV-300 Skarv Quick-Start Card > Page 1\nUnboxing and First Power-On\n1. Remove the robot and the SkarvDock charger from the crate. The crate contains one robot, one dock and two safety keys.\n2. Place the dock against a wall and plug it into a 230 V outlet.\n3. Press and hold the power button for 6 seconds until the ring light turns green.\n4. Start the initial grid calibration. Calibration takes 40 minutes and the robot must not be moved during this time."
+  },
+  {
+    "chunk_id": "05_nv300_quickstart.pdf#2",
+    "source": "05_nv300_quickstart.pdf",
+    "section": "Page 2",
+    "text": "NV-300 Skarv Quick-Start Card > Page 2\nNetwork Setup\n1. Connect to the temporary Wi-Fi network NV-SKARV-SETUP using the password printed inside the battery cover.\n2. Open the setup page and enter your warehouse network details.\n3. The robot reports to the fleet controller on port 8443.\n4. After connecting, the robot downloads the latest firmware automatically, which takes about 12 minutes."
+  },
+  {
+    "chunk_id": "06_careers_page.html#1",
+    "source": "06_careers_page.html",
+    "section": "Overview",
+    "text": "Careers at Nordvale Robotics > Overview\nWe hire engineers, technicians and writers across three locations."
+  },
+  {
+    "chunk_id": "06_careers_page.html#2",
+    "source": "06_careers_page.html",
+    "section": "Open Positions",
+    "text": "Careers at Nordvale Robotics > Open Positions\n- Robotics Firmware Engineer, Tromso: builds the drive and navigation firmware for the NV-300.\n\n- Documentation Engineer, Gdansk: writes product manuals and quick-start cards.\n\n- Field Service Technician, Narvik: performs the yearly certified service of deployed robots."
+  },
+  {
+    "chunk_id": "06_careers_page.html#3",
+    "source": "06_careers_page.html",
+    "section": "Relocation Support",
+    "text": "Careers at Nordvale Robotics > Relocation Support\nNew hires who move more than 100 km receive a one-time relocation package of 40,000 NOK. The company also pays for 60 days of temporary housing."
+  },
+  {
+    "chunk_id": "06_careers_page.html#4",
+    "source": "06_careers_page.html",
+    "section": "Summer Internship Programme",
+    "text": "Careers at Nordvale Robotics > Summer Internship Programme\nThe internship runs for 10 weeks from mid-June and has 15 places. Interns receive a stipend of 28,000 NOK per month."
   }
 ]

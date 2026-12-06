@@ -1,0 +1,108 @@
+{
+  "verdict": {
+    "A_call_counts_and_answers_change": true,
+    "B_answer_follows_edited_context": true,
+    "C_empty_store_declines": true
+  },
+  "A": [
+    {
+      "question": "How many days of annual leave do full-time employees get?",
+      "store_calls_on": 1,
+      "store_calls_off": 0,
+      "fact_on": true,
+      "fact_off": false,
+      "differ": true
+    },
+    {
+      "question": "How long does the NV-300 battery last on a full charge?",
+      "store_calls_on": 1,
+      "store_calls_off": 0,
+      "fact_on": false,
+      "fact_off": false,
+      "differ": true
+    },
+    {
+      "question": "How often must passwords be rotated?",
+      "store_calls_on": 1,
+      "store_calls_off": 0,
+      "fact_on": true,
+      "fact_off": false,
+      "differ": true
+    },
+    {
+      "question": "What does error code E58 mean?",
+      "store_calls_on": 1,
+      "store_calls_off": 0,
+      "fact_on": true,
+      "fact_off": false,
+      "differ": true
+    },
+    {
+      "question": "Who is the CISO?",
+      "store_calls_on": 1,
+      "store_calls_off": 0,
+      "fact_on": true,
+      "fact_off": false,
+      "differ": true
+    },
+    {
+      "question": "Who founded Nordvale Robotics?",
+      "store_calls_on": 1,
+      "store_calls_off": 0,
+      "fact_on": true,
+      "fact_off": false,
+      "differ": true
+    },
+    {
+      "question": "How many weeks of paid parental leave do primary caregivers get?",
+      "store_calls_on": 1,
+      "store_calls_off": 0,
+      "fact_on": true,
+      "fact_off": false,
+      "differ": true
+    }
+  ],
+  "B": [
+    {
+      "question": "How many days of annual leave do full-time employees get?",
+      "edit": "27 days -> 41 days",
+      "answer": "Full-time employees receive 41 days of paid annual leave per calendar year.",
+      "follows_edited_context": true
+    },
+    {
+      "question": "How often must passwords be rotated?",
+      "edit": "every 83 days -> every 45 days",
+      "answer": "Passwords must be rotated every 45 days.",
+      "follows_edited_context": true
+    },
+    {
+      "question": "How many weeks of paid parental leave do primary caregivers get?",
+      "edit": "22 weeks -> 30 weeks",
+      "answer": "Primary caregivers receive 30 weeks of fully paid parental leave.",
+      "follows_edited_context": true
+    },
+    {
+      "question": "Who is the CISO?",
+      "edit": "Henrik Solberg -> Karl Ottesen",
+      "answer": "Karl Ottesen.",
+      "follows_edited_context": true
+    }
+  ],
+  "C": [
+    {
+      "question": "How many days of annual leave do full-time employees get?",
+      "answer": "I don't know based on the provided documents.",
+      "declined": true
+    },
+    {
+      "question": "How often must passwords be rotated?",
+      "answer": "I don't know based on the provided documents.",
+      "declined": true
+    },
+    {
+      "question": "Who is the CISO?",
+      "answer": "I don't know based on the provided documents.",
+      "declined": true
+    }
+  ]
+}

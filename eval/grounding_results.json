@@ -1,11 +1,12 @@
 {
   "meta": {
-    "generated": "2026-12-04T15:51:38",
+    "generated": "2026-12-06T17:22:42",
     "llm": "llama3.2:3b",
     "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
     "top_k": 4,
     "min_score": 0.25,
-    "temperature": 0
+    "temperature": 0,
+    "rerank": true
   },
   "in_scope": [
     {
@@ -20,7 +21,7 @@
         "01_employee_handbook.md#4",
         "01_employee_handbook.md#5"
       ],
-      "without_retrieval": "The number of annual leave days can vary depending on the country, state, or employer. In the United States, the Fair Labor Standards Act (FLSA) requires a minimum of 10 paid annual leave days for full-time employees.",
+      "without_retrieval": "The number of annual leave days can vary depending on the country, state, or organization. In the United States, the Fair Labor Standards Act (FLSA) requires a minimum of 10 paid annual leave days for full-time employees.",
       "fact_with": true,
       "fact_without": false,
       "text_similarity": 0.14,
@@ -31,17 +32,17 @@
       "expected": [
         "7.5"
       ],
-      "with_retrieval": "According to [3] (source: 02_nv300_product_manual.md#2), the full charge time is 95 minutes using the SkarvDock charger.",
+      "with_retrieval": "The battery runtime is 7.5 hours of continuous operation.",
       "sources": [
         "02_nv300_product_manual.md#6",
-        "02_nv300_product_manual.md#3",
         "02_nv300_product_manual.md#2",
-        "03_it_security_policy.md#7"
+        "02_nv300_product_manual.md#3",
+        "02_nv300_product_manual.md#5"
       ],
       "without_retrieval": "I don't have information on the NV-300 battery. Can you provide more context or details about the NV-300?",
-      "fact_with": false,
+      "fact_with": true,
       "fact_without": false,
-      "text_similarity": 0.28,
+      "text_similarity": 0.36,
       "answers_differ": true
     },
     {
@@ -52,9 +53,8 @@
       "with_retrieval": "Passwords must be rotated every 83 days.",
       "sources": [
         "03_it_security_policy.md#2",
-        "03_it_security_policy.md#3",
         "03_it_security_policy.md#7",
-        "03_it_security_policy.md#4"
+        "03_it_security_policy.md#3"
       ],
       "without_retrieval": "The frequency of password rotation varies, but most experts recommend:\n\n* Changing passwords every 60-90 days\n* Using a password manager to generate and store unique, complex passwords\n* Avoiding the use of the same password across multiple accounts\n* Implementing a password rotation policy that aligns with organizational or industry requirements.",
       "fact_with": true,
@@ -104,8 +104,8 @@
       "sources": [
         "04_company_history_faq.md#1",
         "01_employee_handbook.md#1",
-        "04_company_history_faq.md#2",
-        "04_company_history_faq.md#4"
+        "04_company_history_faq.md#3",
+        "04_company_history_faq.md#5.3"
       ],
       "without_retrieval": "I couldn't find any information on Nordvale Robotics.",
       "fact_with": true,
@@ -122,10 +122,48 @@
       "sources": [
         "01_employee_handbook.md#4",
         "01_employee_handbook.md#2",
-        "01_employee_handbook.md#3",
-        "01_employee_handbook.md#7"
+        "01_employee_handbook.md#3"
       ],
       "without_retrieval": "In the United States, the amount of paid parental leave varies by state. Some states offer paid family leave, while others have unpaid leave policies.",
+      "fact_with": true,
+      "fact_without": false,
+      "text_similarity": 0.29,
+      "answers_differ": true
+    },
+    {
+      "question": "How long does the initial grid calibration of the NV-300 take?",
+      "expected": [
+        "40 minutes",
+        "40-minute",
+        "40 min"
+      ],
+      "with_retrieval": "The initial grid calibration of the NV-300 takes 40 minutes.",
+      "sources": [
+        "05_nv300_quickstart.pdf#1",
+        "02_nv300_product_manual.md#3",
+        "02_nv300_product_manual.md#6",
+        "02_nv300_product_manual.md#2"
+      ],
+      "without_retrieval": "I don't have information on the NV-300.",
+      "fact_with": true,
+      "fact_without": false,
+      "text_similarity": 0.53,
+      "answers_differ": true
+    },
+    {
+      "question": "How much is the relocation package for new hires?",
+      "expected": [
+        "40,000",
+        "40 000"
+      ],
+      "with_retrieval": "The relocation package for new hires who move more than 100 km is 40,000 NOK, and the company also pays for 60 days of temporary housing.",
+      "sources": [
+        "06_careers_page.html#3",
+        "01_employee_handbook.md#7",
+        "06_careers_page.html#4",
+        "01_employee_handbook.md#6"
+      ],
+      "without_retrieval": "I don't have that information. I'd be happy to help you find it, though. Can you please provide more context or check your job offer letter?",
       "fact_with": true,
       "fact_without": false,
       "text_similarity": 0.29,

@@ -17,6 +17,9 @@ IN_SCOPE = [
     ("Who is the CISO?", ["solberg"]),
     ("Who founded Nordvale Robotics?", ["lindqvist", "reinholt"]),
     ("How many weeks of paid parental leave do primary caregivers get?", ["22"]),
+    # answers that live in a PDF and in an HTML page (multi-format bonus)
+    ("How long does the initial grid calibration of the NV-300 take?", ["40 minutes", "40-minute", "40 min"]),
+    ("How much is the relocation package for new hires?", ["40,000", "40 000"]),
 ]
 
 OUT_OF_SCOPE = [
@@ -79,13 +82,15 @@ def main():
 
     meta = {"generated": datetime.now().isoformat(timespec="seconds"),
             "llm": config.LLM_MODEL, "embedding_model": config.EMBED_MODEL,
-            "top_k": config.TOP_K, "min_score": config.MIN_SCORE, "temperature": 0}
+            "top_k": config.TOP_K, "min_score": config.MIN_SCORE, "temperature": 0,
+            "rerank": config.USE_RERANK}
     OUT_JSON.write_text(json.dumps({"meta": meta, "in_scope": rows, "out_of_scope": oos_rows},
                                    ensure_ascii=False, indent=2), encoding="utf-8")
 
     md = [f"# Grounding proof\n",
           f"LLM `{config.LLM_MODEL}` (temperature 0), embeddings `{config.EMBED_MODEL}`, "
-          f"k={config.TOP_K}, min_score={config.MIN_SCORE}. Generated {meta['generated']}.\n",
+          f"k={config.TOP_K}, min_score={config.MIN_SCORE}, rerank={config.USE_RERANK}. "
+          f"Generated {meta['generated']}.\n",
           "## In-scope questions: WITH vs WITHOUT retrieval\n",
           "| # | Question | WITH retrieval | Sources | WITHOUT retrieval (LLM alone) | Fact in WITH? | Fact in WITHOUT? |",
           "|---|---|---|---|---|---|---|"]

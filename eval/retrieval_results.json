@@ -1,100 +1,204 @@
 {
   "k_default": 4,
   "min_score": 0.25,
-  "hit_rate": {
-    "1": 0.8,
-    "2": 0.8,
-    "3": 0.9,
-    "4": 0.9,
-    "5": 0.9
+  "rerank_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "rerank_candidates": 10,
+  "metrics": {
+    "dense | core (10)": {
+      "hit@1": 0.8,
+      "hit@2": 0.8,
+      "hit@3": 0.9,
+      "hit@4": 0.9,
+      "hit@5": 0.9,
+      "mrr": 0.85
+    },
+    "dense+rerank | core (10)": {
+      "hit@1": 1.0,
+      "hit@2": 1.0,
+      "hit@3": 1.0,
+      "hit@4": 1.0,
+      "hit@5": 1.0,
+      "mrr": 1.0
+    },
+    "dense | formats (4)": {
+      "hit@1": 1.0,
+      "hit@2": 1.0,
+      "hit@3": 1.0,
+      "hit@4": 1.0,
+      "hit@5": 1.0,
+      "mrr": 1.0
+    },
+    "dense+rerank | formats (4)": {
+      "hit@1": 1.0,
+      "hit@2": 1.0,
+      "hit@3": 1.0,
+      "hit@4": 1.0,
+      "hit@5": 1.0,
+      "mrr": 1.0
+    },
+    "dense | all (14)": {
+      "hit@1": 0.8571428571428571,
+      "hit@2": 0.8571428571428571,
+      "hit@3": 0.9285714285714286,
+      "hit@4": 0.9285714285714286,
+      "hit@5": 0.9285714285714286,
+      "mrr": 0.8928571428571429
+    },
+    "dense+rerank | all (14)": {
+      "hit@1": 1.0,
+      "hit@2": 1.0,
+      "hit@3": 1.0,
+      "hit@4": 1.0,
+      "hit@5": 1.0,
+      "mrr": 1.0
+    }
   },
-  "mrr": 0.85,
   "labeled": [
     {
       "question": "How much can I spend on a hotel per night in Norway?",
       "expected": "01_employee_handbook.md#6",
-      "rank": 1,
+      "group": "core",
+      "rank_dense": 1,
       "expected_score": 0.596,
-      "top1": "01_employee_handbook.md#6",
-      "top1_score": 0.596
+      "top1_dense": "01_employee_handbook.md#6",
+      "top1_score": 0.596,
+      "rank_rerank": 1
     },
     {
       "question": "How many sick days can I take without a doctor's note?",
       "expected": "01_employee_handbook.md#3",
-      "rank": 1,
+      "group": "core",
+      "rank_dense": 1,
       "expected_score": 0.504,
-      "top1": "01_employee_handbook.md#3",
-      "top1_score": 0.504
+      "top1_dense": "01_employee_handbook.md#3",
+      "top1_score": 0.504,
+      "rank_rerank": 1
     },
     {
       "question": "Which days am I required to be in the office?",
       "expected": "01_employee_handbook.md#5",
-      "rank": 1,
+      "group": "core",
+      "rank_dense": 1,
       "expected_score": 0.368,
-      "top1": "01_employee_handbook.md#5",
-      "top1_score": 0.368
+      "top1_dense": "01_employee_handbook.md#5",
+      "top1_score": 0.368,
+      "rank_rerank": 1
     },
     {
       "question": "What is the top speed of the NV-300 when it is loaded?",
       "expected": "02_nv300_product_manual.md#2",
-      "rank": 1,
+      "group": "core",
+      "rank_dense": 1,
       "expected_score": 0.469,
-      "top1": "02_nv300_product_manual.md#2",
-      "top1_score": 0.469
+      "top1_dense": "02_nv300_product_manual.md#2",
+      "top1_score": 0.469,
+      "rank_rerank": 1
     },
     {
       "question": "How long is the warranty on the NV-300?",
       "expected": "02_nv300_product_manual.md#6",
-      "rank": 1,
+      "group": "core",
+      "rank_dense": 1,
       "expected_score": 0.733,
-      "top1": "02_nv300_product_manual.md#6",
-      "top1_score": 0.733
+      "top1_dense": "02_nv300_product_manual.md#6",
+      "top1_score": 0.733,
+      "rank_rerank": 1
     },
     {
       "question": "What should I do if I lose my security key?",
       "expected": "03_it_security_policy.md#3",
-      "rank": 1,
+      "group": "core",
+      "rank_dense": 1,
       "expected_score": 0.355,
-      "top1": "03_it_security_policy.md#3",
-      "top1_score": 0.355
+      "top1_dense": "03_it_security_policy.md#3",
+      "top1_score": 0.355,
+      "rank_rerank": 1
     },
     {
       "question": "How long are backups kept?",
       "expected": "03_it_security_policy.md#7",
-      "rank": 1,
+      "group": "core",
+      "rank_dense": 1,
       "expected_score": 0.648,
-      "top1": "03_it_security_policy.md#7",
-      "top1_score": 0.648
+      "top1_dense": "03_it_security_policy.md#7",
+      "top1_score": 0.648,
+      "rank_rerank": 1
     },
     {
       "question": "How large was the Series B funding round?",
       "expected": "04_company_history_faq.md#3",
-      "rank": 1,
+      "group": "core",
+      "rank_dense": 1,
       "expected_score": 0.464,
-      "top1": "04_company_history_faq.md#3",
-      "top1_score": 0.464
+      "top1_dense": "04_company_history_faq.md#3",
+      "top1_score": 0.464,
+      "rank_rerank": 1
     },
     {
       "question": "What are the customer support hours?",
       "expected": "04_company_history_faq.md#5.1",
-      "rank": 6,
+      "group": "core",
+      "rank_dense": 6,
       "expected_score": 0.274,
-      "top1": "01_employee_handbook.md#8",
-      "top1_score": 0.466
+      "top1_dense": "01_employee_handbook.md#8",
+      "top1_score": 0.466,
+      "rank_rerank": 1
     },
     {
       "question": "How long does the NV-300 run on one battery charge?",
       "expected": "02_nv300_product_manual.md#2",
-      "rank": 3,
+      "group": "core",
+      "rank_dense": 3,
       "expected_score": 0.455,
-      "top1": "02_nv300_product_manual.md#3",
-      "top1_score": 0.538
+      "top1_dense": "02_nv300_product_manual.md#3",
+      "top1_score": 0.538,
+      "rank_rerank": 1
+    },
+    {
+      "question": "How long does the initial grid calibration take?",
+      "expected": "05_nv300_quickstart.pdf#1",
+      "group": "formats",
+      "rank_dense": 1,
+      "expected_score": 0.371,
+      "top1_dense": "05_nv300_quickstart.pdf#1",
+      "top1_score": 0.371,
+      "rank_rerank": 1
+    },
+    {
+      "question": "Which port does the fleet controller use?",
+      "expected": "05_nv300_quickstart.pdf#2",
+      "group": "formats",
+      "rank_dense": 1,
+      "expected_score": 0.286,
+      "top1_dense": "05_nv300_quickstart.pdf#2",
+      "top1_score": 0.286,
+      "rank_rerank": 1
+    },
+    {
+      "question": "How much is the relocation package for new hires?",
+      "expected": "06_careers_page.html#3",
+      "group": "formats",
+      "rank_dense": 1,
+      "expected_score": 0.583,
+      "top1_dense": "06_careers_page.html#3",
+      "top1_score": 0.583,
+      "rank_rerank": 1
+    },
+    {
+      "question": "How many weeks does the summer internship last?",
+      "expected": "06_careers_page.html#4",
+      "group": "formats",
+      "rank_dense": 1,
+      "expected_score": 0.652,
+      "top1_dense": "06_careers_page.html#4",
+      "top1_score": 0.652,
+      "rank_rerank": 1
     }
   ],
   "out_of_scope": [
     {
       "question": "What is the CEO's salary?",
-      "top1_score": 0.225,
+      "top1_score": 0.234,
       "passes_gate": false
     },
     {
